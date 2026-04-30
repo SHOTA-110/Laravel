@@ -17,6 +17,11 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
+        //CategoriesTableSeederファイルをシーディングの対象にする
+        $this->call(CategoriesTableSeeder::class);
+        //AuthorsTableSeederファイルをシーディングの対象にする
+        $this->call(AuthorsTableSeeder::class);
+
         User::factory()->create([
             'name' => 'Test User',
             'email' => 'test@example.com',
