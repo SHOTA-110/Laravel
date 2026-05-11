@@ -1,19 +1,26 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
     <title>書籍一覧</title>
 </head>
 <body>
-    <main>
+    <main> -->
+    <x-layouts.book-manager>
+        <x-slot:title>
+            書籍一覧
+    </x-slot:title>
         <h1>書籍一覧</h1>
         @if(session('message'))
-            <div style="color:blue">
+            <!-- <div style="color:blue"> -->
+            <x-alert class="info">
                 {{session('message')}}
-            </div>
+            <!-- </div> -->
+            </x-alert>
         @endif
         <a href="{{ route('book.create') }}">追加</a>
-        <table border="1">
+        <x-book-table :$books />
+        <!-- <table border="1">
             <tr>
                 <td>カテゴリ</td>
                 <td>書籍名</td>
@@ -21,12 +28,14 @@
             </tr>
             @foreach($books as $book)
                 <tr>
+                <tr @if ($loop->even) style="background:#EEE" @endif>
                     <td>{{ $book->category->title }}</td>
                     <td>{{ $book->title }}</td>
                     <td>{{ $book->price }}</td>
                 </tr>
             @endforeach
-        </table>
-    </main>
+        </table> -->
+    <!-- </main>
 </body>
-</html>
+</html> -->
+</x-layouts.book-manager>

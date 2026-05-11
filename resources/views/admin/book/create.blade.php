@@ -1,20 +1,28 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
     <title>書籍登録</title>
 </head>
 <body>
-    <main>
+    <main> -->
+<x-layouts.book-manager>
+    <x-slot:title>
+        登録書籍
+    </x-slot:title>
         <h1>書籍登録</h1>
         @if($errors->any())
-            <div style="color:red">
+            <!-- <div style="color:red">
                 <ul>
                     @foreach($errors->all() as $error)
                         <li>{{$error}}</li>
                     @endforeach
                 </ul>
-            </div>
+            </div> -->
+            <!-- <x-error-messages :errors="$errors" /> -->
+            <x-alert class="danger">
+                <x-error-messages :$errors />
+            </x-alert>
         @endif
 
         <!-- <form action="/admin/books" method="POST"> -->
@@ -43,10 +51,12 @@
             <div>
                 <label>価格</label>
                 <!-- <input type="text" name="price"> -->
-                <input type="text" name="price"
+                <input type="text" name="price" 
                     value="{{ old('price') }}">
             </div>
             <input type="submit" value="送信">
         </form>
-    </main>
+    <!-- </main>
 </body>
+</html> -->
+</x-layouts.book-manager>
