@@ -19,5 +19,7 @@ return[
         'category_id' => 'カテゴリ',
         'title' => 'タイトル',
         'price' => '価格',
+        'author_ids' => '著作',
+        'author_ids.*' => '著作',
     ],
 ];
