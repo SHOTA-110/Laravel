@@ -14,7 +14,7 @@ Route::post('messages', [MessageController::class, 'store']);
 
 // Route::get('admin/books',[BookController::class, 'index']);
 // Route::get('admin/books/{id}',[BookController::class, 'show']);
-    // ->whereNumber('id');
+//     ->whereNumber('id');
 
 
 // Route::get('admin/books',[BookController::class, 'show'])
@@ -26,7 +26,7 @@ Route::post('messages', [MessageController::class, 'store']);
 
 // Route::prefix('admin/books')->group(function (){
 //     Route::get('',[Bookcontroller::class, 'index'])
-//         ->('book.index');
+//         ->name('book.index');
 //     Route::get('{id}',[BookController::class, 'show'])
 //         ->whoereNumber('id')
 //         ->name('book.show');
@@ -40,6 +40,7 @@ Route::prefix('admin/books')
     Route::get('', 'index')->name('index');
     // Route::get('{id}', 'show')
     //     ->whereNumber('id')->name('show');
+
     Route::get('{book}', 'show')
         ->whereNumber('book')->name('show');
     Route::get('create','create')->name('create');
