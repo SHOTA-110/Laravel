@@ -1,5 +1,6 @@
 <?php
-
+use App\Http\Controllers\Auth\Admin\AuthenticatedSessionController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MessageController;
 use App\Http\Controllers\Admin\BookController;
@@ -8,33 +9,37 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+require __DIR__.'/auth.php';
+
+Route::prefix('admin.')->group(function (){
+
+    Route::name('admin.')
+        ->controller(AuthenticatedSessionController::class)
+        ->group(function (){
+            Route::get('login', 'create')->name('create')
+                ->middleware('guest:admin');
+            Route::post('login', 'store')->name('store')
+                ->middleware('guest:admin');
+            Route::post('logout', 'destroy')->name('destroy')
+                ->middleware('auth:admin');
+        });
+});
+
 Route::get('messages', [MessageController::class, 'index']);
 Route::post('messages', [MessageController::class, 'store']);
-
-
-// Route::get('admin/books',[BookController::class, 'index']);
-// Route::get('admin/books/{id}',[BookController::class, 'show']);
-    // ->whereNumber('id');
-
-
-// Route::get('admin/books',[BookController::class, 'show'])
-//     ->name('book.index');
-// Route::get('admin/books/{id}',[BookController::class, 'show'])
-//         ->whereNumber('id')
-//         ->name('book.show');
-
-
-// Route::prefix('admin/books')->group(function (){
-//     Route::get('',[Bookcontroller::class, 'index'])
-//         ->('book.index');
-//     Route::get('{id}',[BookController::class, 'show'])
-//         ->whoereNumber('id')
-//         ->name('book.show');
-// });
-
-
 Route::prefix('admin/books')
     ->name('book.')
+    ->middleware('auth:admin')
     ->controller(BookController::class)
     ->group(function (){
     Route::get('', 'index')->name('index');
