@@ -15,8 +15,15 @@
         <hr>
         <ul>
             @foreach ($messages as $message)
-            <li>{{ $message->body }}</li>
-            <!-- <li>{{ $message->id }}</li> -->
+{{--             <li>{{ $message->body }}</li>
+            <li>{!! $message->body !!}</li>
+            <a href="{{ $message->body }}">{{ $message->body }}</a> --}}
+                <li>
+                    {{ $message->body }}
+                    <a href="/messages/{{ $message->id }}/delete">
+                        削除
+                    </a>
+                </li>
             @endforeach
         </ul>
     </main>

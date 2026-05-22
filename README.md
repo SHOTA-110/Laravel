@@ -1,5 +1,5 @@
 # 基礎から学ぶLaravelのまとめ
-1から構築する方法は資料の中にLaravelについてまとめた資料がある  
+環境構築する方法とLaravelについてまとめた資料がある  
 もし完成品が見たいならgithubから以下の通りにクローンしてください  
 
 [gitのURL](https://github.com/SHOTA-110/Laravel.git)

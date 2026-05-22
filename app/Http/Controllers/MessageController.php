@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 use App\Models\Message;
+use Illuminate\Support\Facades\DB;
 
 class MessageController extends Controller
 {
@@ -28,5 +29,14 @@ class MessageController extends Controller
 		return redirect('/messages');
 	}
 
+	public function destroy(string $id): RedirectResponse
+	{
+		//削除処理
+		// DB::delete('delete from messages where id = ' . $id);
+		//変更後
+		DB::delete('delete from messages where id = ?' , $id);
+
+		return redirect('/messages');
+	}
 }
 
